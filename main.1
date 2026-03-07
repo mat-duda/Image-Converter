@@ -1,0 +1,41 @@
+\.TH 203603
+
+.SH NAME
+image-Converter \- GUI for resizing, converting and watermarking images
+
+.SH Synopsis
+-h for help
+.br
+-v for version check
+
+
+.SH DESCRIPTION
+The Image Lobby suite provides a Zenity-based graphical interface to build and persist a “lobby” of image files and perform batch operations on them.  The main script and its helpers work together to:
+
+Manage a list of images across sessions (via config.txt)  
+Resize selected images to specified dimensions  
+Convert selected JPEGs to PNG format  
+Add text or image watermarks to selected images  
+
+Each script in the suite:
+
+.TP
+.B main.sh
+Loads and saves the lobby list (config.txt), displays the main Zenity menu, and dispatches to helper scripts based on user choice.
+
+.TP
+.B add.sh
+Opens a multi-select Zenity file picker (filtered to “*.jpg”) and appends chosen files to the lobby array.
+
+.TP
+.B convert.sh
+Displays a checklist of lobby JPEG files and uses ImageMagick’s `convert` to create same-named PNG copies.
+
+.TP
+.B watermark.sh
+Prompts for a watermark type (text or image), gathers watermark content, then lets the user select which lobby images to mark; applies bottom-right watermarks via `convert`.
+
+.TP
+.B resize.sh
+Shows a checklist of lobby images, prompts for width × height via Zenity forms, and resizes each image exactly to those pixel dimensions using ImageMagick.
+
